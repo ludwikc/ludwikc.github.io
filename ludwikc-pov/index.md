@@ -1,7 +1,6 @@
 ---
 title: Strona Główna
 publish: "true"
-slug: index
 ---
 
 

@@ -12,7 +12,7 @@ publish: "true"
 At Advanced Training Solutions, we strive to ensure our services are accessible to all people. In order to achieve this, we have invested important resources into our site so that it is available to people with disabilities. We truly believe that website accessibility efforts are vital in ensuring that all users deserve the right to independence, equality, and ease of use.
 
 ## Accessibility on https://siadlak.com
-Using [accessibilitychecker.org](checker.org)'s audit tool, https://siadlak.com has been scanned for compliance according to the Web Content Accessibility Guidelines (WCAG 2.1). Since performing the audit, Advanced Training Solutions continues to raise its accessibility standards to allow users with disabilities to equally access https://siadlak.com’s website.
+Using [accessibilitychecker.org](https://www.accessibilitychecker.org)'s audit tool, https://siadlak.com has been scanned for compliance according to the Web Content Accessibility Guidelines (WCAG 2.1). Since performing the audit, Advanced Training Solutions continues to raise its accessibility standards to allow users with disabilities to equally access https://siadlak.com’s website.
 
 ## Disclaimer
 At Advanced Training Solutions, we are dedicated to continually updating and improving the accessibility of the site and services. We believe it is our responsibility and mutual moral obligation to provide access to all users.
