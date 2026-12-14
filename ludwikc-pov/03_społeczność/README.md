@@ -1,4 +1,0 @@
----
-title: Społeczność
-publish: "true"
----

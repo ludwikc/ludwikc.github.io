@@ -10,9 +10,10 @@ Własność intelektualna: Ludwik C. Siadlak & Hackerzy.pl
 
 ## Jak to działa (ludwikc.net)
 
-- Treść: katalog `ludwikc-pov/` (notatki z Obsidiana, Markdown).
-- Build: GitHub Actions (`.github/workflows/mkdocs-publish.yml`) przy każdym pushu na `main` buduje stronę MkDocs Material + mkdocs-publisher i wypycha ją na gałąź `gh-pages`.
-- Hosting: GitHub Pages z gałęzi `gh-pages`, domena `ludwikc.net` (plik `ludwikc-pov/CNAME`, DNS w DreamHost).
-- Publikacja strony: tylko pliki z `publish: published` (lub `"true"`) we front matter. Brak pola = szkic, nie trafia na stronę.
-- **Uwaga:** repo jest publiczne. Szkice i wszystko inne w repo (też w historii) są widoczne dla każdego. Nie wrzucaj tu prywatnych notatek, kluczy API ani danych innych osób.
-- Lokalny podgląd: `pip install -r .github/workflows/requirements.txt && mkdocs serve`
+- Treść: katalog `ludwikc-pov/` (Markdown, edytowalny w Obsidianie). Ścieżka pliku = adres strony, np. `ludwikc-pov/spoecznosc/silnaglowa.md` → `ludwikc.net/spoecznosc/silnaglowa/`.
+- Silnik: [Zensical](https://zensical.org) (następca Material for MkDocs), konfiguracja w `mkdocs.yml`, menu w sekcji `nav`.
+- Build i publikacja: GitHub Actions (`.github/workflows/docs.yml`) przy każdym pushu na `main` buduje stronę i publikuje ją na GitHub Pages (źródło Pages: GitHub Actions). Domena `ludwikc.net` ustawiona w Settings → Pages, DNS w DreamHost.
+- Blog: wpisy w `ludwikc-pov/blog/posts/` (wymagane `date` we front matter; adres z pola `slug`).
+- **Każdy plik `.md` w `ludwikc-pov/` jest publikowany** (Zensical nie ma szkiców jak mkdocs-publisher). Strony spoza `nav` nie są w menu, ale są dostępne pod swoim adresem.
+- **Repo jest publiczne.** Wszystko tutaj (także w historii) widzi każdy. Nie wrzucaj prywatnych notatek, kluczy API ani danych innych osób.
+- Podgląd lokalny: `pip install -r .github/workflows/requirements.txt && zensical serve`

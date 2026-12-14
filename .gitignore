@@ -1,6 +1,6 @@
 # Repo jest PUBLICZNY. Wszystko, co tu trafi, widzi cały internet - także w historii.
-# Strona publikuje tylko pliki z `publish: published/true/hidden` we front matter,
-# ale szkice (draft) i tak leżą publicznie w repo. Prywatne notatki trzymaj poza tym folderem.
+# Zensical publikuje KAŻDY plik .md z ludwikc-pov/ (nie ma szkiców).
+# Prywatne notatki trzymaj poza tym repo.
 
 # Build / cache
 site/

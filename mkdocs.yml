@@ -8,7 +8,22 @@ exclude_docs: |
   .trash/
   _templates/
 
+nav:
+  - Strona Główna: index.md
+  - Książka:
+    - ksiazka/lifehacker-vol1.md
+  - Społeczność:
+    - spoecznosc/hackerzypl.md
+    - spoecznosc/hackerzy-roadmap.md
+    - spoecznosc/silnaglowa.md
+    - spoecznosc/toolbox-hackerow.md
+  - Mentoring:
+    - mentoring/mental-elevator.md
+  - Blog:
+    - blog/index.md
+
 theme:
+  variant: classic
   favicon: assets/images/favicon.png
   name: material
   language: en
@@ -66,8 +81,8 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
 
 extra:
   analytics:
@@ -94,38 +109,16 @@ extra:
   generator: false
 
 plugins:
-#  - search
-#      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
-  - git-committers:
-      repository: ludwikc/ludwikc.github.io
-      branch: main
+  - search
+  - blog:
+      blog_dir: blog
+      post_url_format: "{slug}"
+      post_excerpt: optional
+      post_excerpt_separator: "<!-- more -->"
+      pagination_per_page: 5
   - git-revision-date-localized:
       enable_creation_date: true
-  - pub-obsidian:
-      obsidian_dir: .obsidian
-      links:
-        wikilinks_enabled: true
-  - pub-meta:
-      publish:
-        file_default: draft
-        file_warn_on_missing: true
-        dir_default: published
-      title:
-        key_name: title
-      overview:
-        default: auto
-        key_name: permalink
-  - pub-blog:
-      teaser_marker: "<!-- more -->"
-      searchable_non_posts: false
-      posts_per_page: 5
-      slug: blog
-  - pub-social:
-      site_name_in_title:
-        location: after
-        delimiter: " - "
   - glightbox
-  
 
 copyright: |
   &copy; 2024 <a href="https://siadlak.com"  target="_blank" rel="noopener">Ludwik C. Siadlak</a>

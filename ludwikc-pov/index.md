@@ -1,6 +1,5 @@
 ---
 title: Strona Główna
-publish: "true"
 ---
 
 
@@ -8,10 +7,11 @@ publish: "true"
 
 Witaj w moim *pov*.
 
-> [!note] Status: August 2024
-> To miejsce dopiero się rozwija. Dołącz do mnie na [SIADLAK.VIP](https://siadlak.vip), aby być na bieżąco. 
-> 
-> Zawartość całego */Digital-Garden/* jest ukryta z nawigacji póki nie nabierze jakiegoś sensownego kształtu. 
+!!! note "Status: August 2024"
+    To miejsce dopiero się rozwija. Dołącz do mnie na [SIADLAK.VIP](https://siadlak.vip), aby być na bieżąco. 
+
+    Zawartość całego */Digital-Garden/* jest ukryta z nawigacji póki nie nabierze jakiegoś sensownego kształtu. 
+
 
 
 POV, *Point of View* czyli *Punkt Widzenia*, jest to sposób, w jaki dana osoba postrzega świat i interpretuje różne wydarzenia, sytuacje czy informacje. Jest to subiektywna perspektywa, która kształtuje nasze doświadczenia i zrozumienie rzeczywistości. Pojęcie to jest szeroko stosowane w literaturze, filmie, psychologii i innych dziedzinach.
