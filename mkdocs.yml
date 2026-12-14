@@ -19,8 +19,7 @@ nav:
     - spoecznosc/toolbox-hackerow.md
   - Mentoring:
     - mentoring/mental-elevator.md
-  - Blog:
-    - blog/index.md
+  - Blog: blog/index.md
 
 theme:
   variant: classic
