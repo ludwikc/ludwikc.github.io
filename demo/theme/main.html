@@ -1,0 +1,5 @@
+{% extends "landing.html" if page and page.canonical_url == config.site_url else "base.html" %}
+{% block extrahead %}
+<link rel="preload" href="{{ base_url }}/brand/geist.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+<link rel="icon" href="{{ base_url }}/brand/mark.svg">
+{% endblock %}

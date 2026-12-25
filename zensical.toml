@@ -1,0 +1,9 @@
+[project.theme]
+font = false
+features = ["content.code.copy", "navigation.footer"]
+
+[project.plugins.social]
+cards = false
+
+[project.extra]
+generator = false

@@ -31,3 +31,11 @@ ludwikc-pov/_templates/
 *.pdf
 .env
 *.key
+
+# OPE
+__pycache__/
+.ope/
+.ope-state/
+/public/
+/pages/
+/demo/vault/Migration.md

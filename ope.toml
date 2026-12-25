@@ -1,0 +1,19 @@
+[project]
+name = "Open Publishing Engine"
+url = "https://ludwikc.net/"
+
+[vault]
+path = "demo/vault"
+
+[renderer]
+type = "zensical"
+config = "zensical.toml"
+theme_dir = "demo/theme"
+
+[build]
+staging_dir = ".ope/staging"
+output_dir = "public"
+
+[publication]
+allow_published = false
+approvals = "demo/revisions.json"

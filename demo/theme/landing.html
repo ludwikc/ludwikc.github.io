@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config.site_name | e }}</title>
+  <meta property="og:title" content="{{ config.site_name | e }}">
+  <meta name="twitter:title" content="{{ config.site_name | e }}">
+  <meta name="description" content="{{ page.meta.description | e }}">
+  <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <link rel="icon" href="./brand/mark.svg">
+  <link rel="preload" href="./brand/geist.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="./brand/instrument-serif.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
+  <link rel="preload" href="./agents/" as="fetch" crossorigin="use-credentials">
+  <link rel="stylesheet" href="./brand/garden.css">
+  <script defer src="./brand/examples.js"></script>
+  <script defer src="./brand/garden.js"></script>
+  <script defer src="./brand/starter.js"></script>
+  <script defer src="./brand/vault.js"></script>
+</head>
+<body class="garden" id="home">
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="OPE home"><img width="34" height="34" src="./brand/mark.svg" alt=""><span class="long-name">{{ config.site_name | e }}</span></a>
+    <button class="search" aria-label="Search notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span>Search notes</span><kbd>⌘ K</kbd></button>
+    <a class="header-docs" href="./guide/" aria-label="Documentation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Documentation</span></a>
+  </div>
+  <nav class="wrap" aria-label="Project"><a href="#home">Home</a><a href="#demo">Live demo</a><a href="#vault">Demo vaults</a><a href="#prompts">Copy prompts</a><a href="#connect">Connect AI</a><a href="#switch">Switching</a><a href="./agent-setup/">MCP setup</a><a href="./cli/">CLI reference</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="landscape" aria-hidden="true">
+    <canvas></canvas><canvas></canvas>
+    <img class="summit-mark" src="./brand/mark.svg" alt="">
+    <canvas></canvas>
+  </div>
+  <div class="wrap hero-copy">
+    <p class="eyebrow">Your knowledge. Your agents. Your rules.</p>
+    <h1>Ditch <em>Notion</em> and <em>Craft.</em></h1>
+    <p class="lead">Draft with <span data-name>ChatGPT</span>. Keep the Markdown files.<br class="wide-break"> Turn selected notes into a searchable website.</p>
+    <p class="license-line"><a href="#cost">Everything in OPE is free and open source.</a></p>
+    <div class="actions">
+      <a class="primary" href="#demo">See how it works <span aria-hidden="true">↓</span></a>
+      <button data-choose class="choose-ai" aria-haspopup="dialog"><img data-icon src="./brand/openai.svg" alt=""><span data-name>ChatGPT</span><i>·</i><span data-vault>Solo business</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+<noscript><p class="wrap">Read the <a href="./agents/">example note</a> or <a href="./agent-setup/">connect your agent</a>.</p><style>.demo,.copy,.search,.solo,.choose-ai{display:none!important}</style></noscript>
+<section class="wrap demo" id="demo" aria-label="Live demo">
+  <div class="section-title"><h2>One note. Two views.</h2><a href="./guide/">Get started <span aria-hidden="true">→</span></a></div>
+  <div class="tabs" role="tablist" aria-label="Choose an example"></div>
+  <div class="workbench" role="tabpanel" aria-label="Side by side comparison">
+    <section class="source">
+      <header><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4"/></svg>Markdown <span id="filename">Agents.md</span>
+        <button id="playback" type="button" aria-label="Replay animation" title="Replay animation">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path class="again" d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/><path class="skip" d="M5 5l10 7-10 7zM19 5v14"/></svg>
+        </button>
+      </header>
+      <div id="code" role="region" tabindex="0" aria-label="Example Markdown"></div>
+    </section>
+    <div class="bridge" aria-hidden="true"><img src="./brand/mark.svg" alt=""></div>
+    <section class="result">
+      <header><img src="./brand/mark.svg" alt="">Published page <a id="open" href="./agents/">Open page<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></a></header>
+      <div class="paper" role="region" tabindex="0" aria-label="Published page"></div>
+    </section>
+  </div>
+  <div class="legend"><span>Each example comes from this site’s own Markdown files.</span><a href="./privacy/">How privacy works</a></div>
+  <div class="integration">
+    <img width="42" height="42" src="./brand/obsidian.svg" alt="">
+    <div>
+      <h3>Works with Obsidian</h3>
+      <p>Keep your vault, WikiLinks and callouts. OPE reads the files directly. No plugin required.</p>
+    </div>
+    <a href="./guide/#obsidian-integration">Use an existing vault <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section id="vault" class="wrap solo" aria-labelledby="vault-title">
+  <p class="eyebrow">Demo vaults for solo work</p>
+  <h2 id="vault-title" tabindex="-1">Talk to <em data-name>ChatGPT</em>.<br>Keep the notes.</h2>
+  <p class="intro">See how one conversation becomes four linked Markdown files.</p>
+  <div class="chooser" aria-label="Example assistant" role="group">
+    <button data-provider="chatgpt" aria-pressed="true"><img src="./brand/openai.svg" alt="">ChatGPT</button>
+    <button data-provider="claude" aria-pressed="false"><img src="./brand/claude-color.svg" alt="">Claude</button>
+    <button data-provider="ollama" aria-pressed="false"><img src="./brand/ollama.svg" alt="">Ollama</button>
+  </div>
+  <div class="studio" id="prompts">
+    <div class="conversation">
+      <div class="studio-head"><img data-icon src="./brand/openai.svg" alt=""><b data-name>ChatGPT</b><span>Sample chat</span></div>
+      <p class="bubble" id="prompt"></p>
+      <div class="reply"><img data-icon src="./brand/openai.svg" alt=""><p id="reply"></p></div>
+      <div class="prompt-pair">
+        <button data-copy="claude"><img src="./brand/claude-color.svg" alt=""><span>Copy prompt for <strong>Claude</strong></span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
+        <button data-copy="chatgpt"><img src="./brand/openai.svg" alt=""><span>Copy prompt for <strong>ChatGPT</strong></span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></svg></button>
+      </div>
+      <div id="copy-status" role="status"></div>
+      <textarea id="manual-copy" aria-label="Prompt to copy manually" readonly hidden></textarea>
+    </div>
+    <div class="files">
+      <div class="studio-head"><img src="./brand/obsidian.svg" alt=""><b data-vault>Solo business</b><button data-choose aria-haspopup="dialog">Change vault <span aria-hidden="true">⌄</span></button></div>
+      <div id="notes" aria-label="Sample files"></div>
+      <div class="audience" role="group" aria-label="Preview note visibility">
+        <button data-mode="private" aria-pressed="true">Keep private</button>
+        <button data-mode="progress" aria-pressed="false">Share progress</button>
+      </div>
+      <p id="scope" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="takeaway">
+    <p>Open the folder in any editor or as an Obsidian vault.<br>All four Markdown notes start private.</p>
+    <a id="download" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download demo vault</a>
+  </div>
+  <section class="connections" id="connect" aria-labelledby="connect-title">
+    <h3 id="connect-title">Bring your own assistant</h3>
+    <p>Preview a connection below or try the <a href="./agent-setup/#connect-over-mcp">local MCP example</a>.</p>
+    <div>
+      <button data-connect="chatgpt" aria-haspopup="dialog"><img src="./brand/openai.svg" alt="">Connect ChatGPT</button>
+      <button data-connect="claude" aria-haspopup="dialog"><img src="./brand/claude-color.svg" alt="">Connect Claude</button>
+      <button data-connect="ollama" aria-haspopup="dialog"><img src="./brand/ollama.svg" alt="">Use a local model</button>
+    </div>
+  </section>
+</section>
+<dialog id="picker" class="solo-dialog" aria-labelledby="picker-title">
+  <form method="dialog"><h2 id="picker-title">Choose your demo</h2><button aria-label="Close picker">Esc</button></form>
+  <form id="preferences">
+    <fieldset><legend>I work with</legend>
+      <label><input type="radio" name="ai" value="chatgpt" checked><img src="./brand/openai.svg" alt="">ChatGPT</label>
+      <label><input type="radio" name="ai" value="claude"><img src="./brand/claude-color.svg" alt="">Claude</label>
+      <label><input type="radio" name="ai" value="ollama"><img src="./brand/ollama.svg" alt="">Ollama</label>
+    </fieldset>
+    <fieldset><legend>My vault</legend>
+      <label><input type="radio" name="vault" value="business" checked>Solo business<small>Ship a weekly guide</small></label>
+      <label><input type="radio" name="vault" value="para">Personal PARA<small>Train for a first 10K</small></label>
+    </fieldset>
+    <fieldset><legend>Who sees my progress?</legend>
+      <label><input type="radio" name="mode" value="private" checked>Just me<small>Keep all notes private</small></label>
+      <label><input type="radio" name="mode" value="progress">My readers<small>Preview one public page</small></label>
+    </fieldset>
+    <button class="confirm" type="submit">Preview vault <span aria-hidden="true">→</span></button>
+  </form>
+</dialog>
+<dialog id="connection" class="solo-dialog" aria-labelledby="connection-title">
+  <form method="dialog"><h2 id="connection-title"></h2><button aria-label="Close connection preview">Esc</button></form>
+  <p id="explain"></p>
+  <p>This preview never signs you in, reads your chats or writes to your vault.</p>
+  <a class="confirm" href="./agent-setup/">Read the setup guide →</a>
+</dialog>
+<section class="wrap switching" id="switch" aria-labelledby="switch-title">
+  <div>
+    <h2 id="switch-title">What can I move?</h2>
+    <p>Try one project first. Keep the original until you’ve checked the files, links and attachments.</p>
+  </div>
+  <div class="answers">
+    <details>
+      <summary>My Craft notes</summary>
+      <p>In Craft on desktop, open All Documents and export to Markdown. Open the folder in Obsidian and check links between notes. Some Craft links use a different format.</p>
+      <a href="https://obsidian.md/help/import/craft">How to import from Craft ↗</a>
+    </details>
+    <details>
+      <summary>My Notion pages and databases</summary>
+      <p>Use Obsidian Importer. The account connection can convert databases and formulas to local Bases. The offline ZIP import brings over pages without preserving databases.</p>
+      <p>Check relations and rollups before switching. OPE publishes Markdown pages. Interactive Bases stay in Obsidian.</p>
+      <a href="https://obsidian.md/help/import/notion">How to import from Notion ↗</a>
+    </details>
+    <details>
+      <summary>My public pages</summary>
+      <p>Write a progress update next to your private project plan. Mark only the update for publication, preview the result locally and host the finished site wherever you like.</p>
+      <p>Keep a shared workspace if you rely on live co-editing, comments or automations. OPE builds static pages.</p>
+      <a href="./agents/">Read a sample progress page →</a>
+    </details>
+    <details id="cost">
+      <summary>What’s free and open source?</summary>
+      <p>Everything in OPE is free and open source. That includes the publishing engine, command line tools, demo vaults and MCP example. OPE uses MPL 2.0.</p>
+      <p>Build locally with any text editor. Obsidian is free to use and closed source. Optional hosting, sync and AI services may cost extra.</p>
+      <a href="./guide/#install-from-source">Install from source →</a>
+    </details>
+  </div>
+</section>
+<section class="guide wrap" id="workflow">{{ page.content | safe }}</section>
+<div class="actions build-copy">      <button class="copy" aria-label="Copy build command"><span>$</span> ope build <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v9a2 2 0 0 0 2 2h1"/></svg></button></div>
+</main>
+<a class="to-top" href="#home" aria-label="Back to top" hidden>↑</a>
+<footer class="wrap"><span>Maintained by Ludwik C. Siadlak · LIFEHACKERZY · MPL 2.0</span><a href="./blog/">Blog Ludwika</a><a href="./guide/">Published with {{ config.site_name | e }}</a></footer>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <form method="dialog"><label id="search-title" for="query">Search this garden</label><button aria-label="Close search">Esc</button></form>
+  <input id="query" type="search" placeholder="Find a note or section" autocomplete="off">
+  <div id="hits" aria-live="polite"></div>
+</dialog>
+</body></html>
