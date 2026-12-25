@@ -79,6 +79,16 @@ def _configuration(cfg: Project, snapshot: Snapshot, root: Path) -> dict:
         for r in sorted(snapshot.graph.routes, key=lambda r: r.url)
         if not r.redirect
     ]
+    if cfg.published_inventory:
+        from .published import navigation
+
+        nav = navigation(snapshot.graph)
+    if cfg.theme:
+        home_file = cfg.root / "home.toml"
+        if home_file.is_file():
+            from .published import homepage
+
+            extra["home"] = homepage(tomllib.loads(home_file.read_text()), snapshot.graph)
     project: dict = {
         "site_name": cfg.name,
         "site_url": cfg.url,

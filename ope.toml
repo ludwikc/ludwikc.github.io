@@ -1,19 +1,22 @@
 [project]
-name = "Open Publishing Engine"
+name = "ludwikc.net / pov"
 url = "https://ludwikc.net/"
 
 [vault]
-path = "demo/vault"
+path = "ludwikc-pov"
+exclude = ["personal", "private", "_templates"]
+
+[publication]
+approvals = "revisions.json"
+published_inventory = "published-4eb64b2.json"
 
 [renderer]
 type = "zensical"
 config = "zensical.toml"
-theme_dir = "demo/theme"
+theme_dir = "theme"
+
+[backlinks]
+title = "Linki zwrotne"
 
 [build]
-staging_dir = ".ope/staging"
 output_dir = "public"
-
-[publication]
-allow_published = false
-approvals = "demo/revisions.json"

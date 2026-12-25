@@ -1,6 +1,8 @@
 [project.theme]
+language = "pl"
+variant = "modern"
 font = false
-features = ["content.code.copy", "navigation.footer"]
+features = ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight"]
 
 [project.plugins.social]
 cards = false

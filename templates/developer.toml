@@ -1,0 +1,24 @@
+# Fikcyjny projekt. Podaj własne repozytorium i działające komendy.
+layout = "developer"
+author = "Jan Lis · Python / CLI"
+headline = "Linki pod"
+accent = "kontrolą"
+intro = "Buduję narzędzie, które znajduje martwe odnośniki w dokumentacji Markdown. Uruchom je lokalnie albo włącz do testów w repozytorium."
+action = "Zobacz kod"
+url = "https://example.com/repo"
+section = "Pierwsze uruchomienie"
+
+[[links]]
+title = "Instalacja"
+detail = "pipx install twoj-pakiet"
+url = "https://example.com/install"
+
+[[links]]
+title = "Sprawdź katalog"
+detail = "twoj-pakiet check docs/"
+url = "https://example.com/cli"
+
+[[links]]
+title = "Przykład dla GitHub Actions"
+detail = "cat .github/workflows/links.yml"
+url = "https://example.com/ci"

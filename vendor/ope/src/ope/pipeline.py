@@ -58,17 +58,38 @@ def plan(cfg: Project) -> Snapshot:
         property_name=cfg.property_name,
         allow_published=cfg.allow_published,
     )
-    graph = compile_notes(
+    if cfg.published_inventory:
+        from .published import imported_plan
+
+        graph, media = imported_plan(cfg)
+    else:
+        graph, media = Plan({}, (), (), (), {}), {}
+    if not documents and graph.pages:
+        return Snapshot(graph, media)
+    new = compile_notes(
         documents,
         directory_urls=cfg.directory_urls,
         backlinks=cfg.backlinks,
         backlink_title=cfg.backlink_title,
     )
-    media = {
+    if graph.pages.keys() & new.pages.keys() or {r.url for r in graph.routes} & {
+        r.url for r in new.routes
+    }:
+        raise VaultError("route_collision")
+    graph = Plan(
+        graph.pages | new.pages,
+        graph.routes + new.routes,
+        graph.edges + new.edges,
+        new.assets,
+        graph.last_modified | new.last_modified,
+    )
+    extra = {
         "media/" + name.split("/", 1)[1]: read_asset(cfg.vault, name, approvals=approvals)
         for name in graph.assets
     }
-    return Snapshot(graph, media)
+    if media.keys() & extra.keys():
+        raise VaultError("asset_collision")
+    return Snapshot(graph, media | extra)
 
 
 def _inventory(root: Path) -> str:

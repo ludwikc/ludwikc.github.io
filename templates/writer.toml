@@ -1,0 +1,24 @@
+# Fikcyjny przykład. Wybierz trzy teksty, od których warto zacząć.
+layout = "writer"
+author = "Anna Las · eseje i reportaże"
+headline = "Miasto"
+accent = "po zmroku"
+intro = "Piszę o ludziach, którzy zaczynają pracę, kiedy reszta miasta zasypia. Pierwszą noc spędziłam w piekarni na rogu."
+action = "Przeczytaj pierwszy rozdział"
+url = "https://example.com/rozdzial"
+section = "Wybrane teksty"
+
+[[links]]
+title = "O trzeciej rano pachnie chlebem"
+detail = "Reportaż"
+url = "https://example.com/piekarnia"
+
+[[links]]
+title = "Ostatni autobus do domu"
+detail = "Esej"
+url = "https://example.com/autobus"
+
+[[links]]
+title = "Czego nie nagrał dyktafon"
+detail = "Z notesu"
+url = "https://example.com/notes"

@@ -1,0 +1,24 @@
+# Fikcyjna oferta. Wstaw własne usługi, przykłady i adresy.
+layout = "founder"
+author = "Marta Nowak · Studio Proces"
+headline = "Mniej pracy"
+accent = "po godzinach"
+intro = "Pomagam właścicielom małych agencji uporządkować obsługę klientów. Zaczynamy od jednej rzeczy, którą zespół wciąż robi ręcznie."
+action = "Umów rozmowę"
+url = "https://example.com/rozmowa"
+section = "Jak możemy pracować"
+
+[[links]]
+title = "Przegląd procesu"
+detail = "Prześledzimy drogę od pierwszego maila do podpisanej umowy."
+url = "https://example.com/przeglad"
+
+[[links]]
+title = "Wdrożenie"
+detail = "Zobacz, jak łączę formularz, kalendarz i CRM."
+url = "https://example.com/wdrozenie"
+
+[[links]]
+title = "Przykład z agencji"
+detail = "Jak przekazać projekt do realizacji bez kolejnego spotkania."
+url = "https://example.com/przyklad"

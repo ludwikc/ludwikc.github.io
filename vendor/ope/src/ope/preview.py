@@ -86,7 +86,15 @@ def serve(path: Path, port: int) -> None:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
         watched = [cfg.vault, path] + [
-            p for p in (cfg.approvals, cfg.theme, cfg.renderer_config) if p and p.exists()
+            p
+            for p in (
+                cfg.approvals,
+                cfg.theme,
+                cfg.renderer_config,
+                cfg.published_inventory,
+                cfg.root / "home.toml",
+            )
+            if p and p.exists()
         ]
         try:
             for _ in watch(*watched, debounce=300, watch_filter=None):

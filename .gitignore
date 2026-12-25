@@ -1,5 +1,5 @@
 # Repo jest PUBLICZNY. Wszystko, co tu trafi, widzi cały internet - także w historii.
-# Zensical publikuje KAŻDY plik .md z ludwikc-pov/ (nie ma szkiców).
+# OPE sprawdza wersje dokumentów przed przekazaniem ich do Zensical.
 # Prywatne notatki trzymaj poza tym repo.
 
 # Build / cache
@@ -38,4 +38,4 @@ __pycache__/
 .ope-state/
 /public/
 /pages/
-/demo/vault/Migration.md
+/home.local.toml

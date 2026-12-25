@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block hero %}
+{% if page and page.canonical_url == config.site_url and config.extra.home %}
+{% set h = config.extra.home %}
+<section class="cover cover--{{ h.layout | e }}" aria-label="{{ h.author | e }}">
+  <div class="cover-wrap">
+    <div class="cover-text">
+      <strong>{{ h.author | e }}</strong>
+      <p class="cover-heading">{{ h.headline | e }} <em>{{ h.accent | e }}</em></p>
+      <p class="cover-intro">{{ h.intro | e }}</p>
+      <a class="cover-action" href="{{ h.url | e }}">{{ h.action | e }} <span aria-hidden="true">→</span></a>
+    </div>
+    <nav aria-label="{{ h.section | e }}">
+      <strong>{{ h.section | e }}</strong>
+      {% for link in h.links %}
+      <a href="{{ link.url | e }}">
+        <small>{{ link.detail | e }}</small>
+        <span>{{ link.title | e }}</span>
+        <i aria-hidden="true">↗</i>
+      </a>
+      {% endfor %}
+    </nav>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

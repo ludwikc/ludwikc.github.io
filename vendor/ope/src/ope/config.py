@@ -12,7 +12,12 @@ from .vault import VaultError
 _DEFAULTS = {
     "project": {"name": "My garden", "url": "https://example.invalid/"},
     "vault": {"path": "vault", "folder_note": "README.md", "exclude": []},
-    "publication": {"property": "publish", "allow_published": False, "approvals": ""},
+    "publication": {
+        "property": "publish",
+        "allow_published": False,
+        "approvals": "",
+        "published_inventory": "",
+    },
     "obsidian": {"backlinks": True},
     "backlinks": {"title": "Referenced by"},
     "build": {"staging_dir": ".ope/staging", "output_dir": "site", "directory_urls": True},
@@ -54,6 +59,8 @@ class Project:
     renderer_config: Path
     theme: Path | None
 
+    published_inventory: Path | None = None
+
     @classmethod
     def load(cls, path: Path) -> "Project":
         root = path.absolute().parent
@@ -91,8 +98,13 @@ class Project:
         )
         theme = local_path(root, renderer["theme_dir"]) if renderer["theme_dir"] else None
         approvals = local_path(root, policy["approvals"]) if policy["approvals"] else None
+        inventory = (
+            local_path(root, policy["published_inventory"])
+            if policy["published_inventory"]
+            else None
+        )
         roots = [source, stage, output, settings, path.absolute(), root / ".ope-state"]
-        roots.extend(p for p in (theme, approvals) if p)
+        roots.extend(p for p in (theme, approvals, inventory) if p)
         if output == root / ".ope":
             raise VaultError("reserved_output")
         for a, b in combinations(roots, 2):
@@ -116,4 +128,5 @@ class Project:
             policy["allow_published"],
             settings,
             theme,
+            inventory,
         )

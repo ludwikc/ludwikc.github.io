@@ -1,0 +1,23 @@
+layout = "writer"
+author = "Ludwik C. Siadlak"
+headline = "Punkt"
+accent = "widzenia"
+intro = "Nie jestem Twoim guru. To jest moja perspektywa. Mogę się mylić."
+action = "Otwórz Digital Garden"
+url = "/digital-garden/digital-garden/"
+section = "Z moich notatek"
+
+[[links]]
+title = "W jakim biznesie jesteś?"
+detail = "Biznes"
+url = "/digital-garden/biznes/"
+
+[[links]]
+title = "Moving Obsidian Notes"
+detail = "Obsidian"
+url = "/digital-garden/moving-obsidian-notes/"
+
+[[links]]
+title = "To samo miejsce może być zupełnie inne"
+detail = "Perspektywa"
+url = "/digital-garden/droga/"
